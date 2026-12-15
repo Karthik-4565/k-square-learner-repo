@@ -80,7 +80,6 @@ docker ps
 
 ## 4. Push the image to Docker Hub
 
-Replace `<dockerhub-username>` with your Docker Hub username.
 
 ``` bash
 # Sign in to Docker Hub
@@ -90,7 +89,7 @@ docker login
 docker tag claim-desk:day1 karthikdev65/claims-desk:day1
 
 # Push the image
-docker push karthikdev65/claim-desk:day1
+docker push karthikdev65/claims-desk:day1
 ```
 
 After pushing, open Docker Hub and check that the `claims-desk`
