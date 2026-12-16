@@ -1,10 +1,17 @@
-# Settings that are not secret.
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: claimdesk-config
 data:
   APP_ENV: "dev"
-# The database URL is secret. It is no longer written in this file (which is
-# in Git): Terraform makes the password, and scripts/db-secret.sh puts the
-# URL into the cluster as the Secret "claimdesk-secret".
+ 
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: claimdesk-secret
+type: Opaque
+stringData:
+  POSTGRES_PASSWORD: "YOUR_PASSWORD"
+  DATABASE_URL: "postgresql://claims:YOUR_PASSWORD@postgres:5432/claims"
+ 
