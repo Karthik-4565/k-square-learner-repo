@@ -1,15 +1,16 @@
-# Message to Farhan Ali, IT Manager
+Hi Farhan,
 
-Write a short message (8 to 12 lines) to Farhan about what you found. It should be easy to say yes to.
+Thank you for sharing the IT guide and providing access to the test systems. While integrating the four systems, I noticed three differences.
 
-**A good message:**
+**Finance:** The guide says amounts are in rupees, but `grep MM-POL-23310 finance-drop/premiums_paid_2026-12-22.csv` returns 1845000 for a premium of Rs 18,450. Could you confirm that amounts are stored in paise?
 
-- Starts with thanks, and what you were doing.
-- Gives each mismatch as a fact: what the guide says, what you saw, and how he can check it in one minute.
-- Does not blame anyone. Guides get old.
-- Asks one clear question for each mismatch.
-- Asks for nothing more than you need (read-only, a test copy, an end date).
+**CustomerHub:** Running `python3 pull_claim.py C-1208` shows a policy start date of 2021-10-01 in CustomerHub and 01/10/2026 in PolicyMaster. Can we treat PolicyMaster as the authoritative source for policy dates?
 
----
+**PolicyMaster:** Running `python3 check_limit.py` twice returned 10 successful calls followed by five HTTP 429 responses, rather than the documented limit of 60 calls per minute. Could you confirm the actual shared rate limit?
 
-> _Your message here._
+We only need read-only access to the test systems until the integration validation is complete. No production write access is required.
+
+Thank you for your support.
+
+Regards,  
+Karthik
